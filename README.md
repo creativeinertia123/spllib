@@ -4,7 +4,9 @@
 monitoring, European exercise).
 
 ```bash
-pip install -e .            # from the repository root
+pip install spllib          # from PyPI
+# or, for development, from the repository root:
+pip install -e ".[dev]"
 python examples/barrier_single.py
 python -m pytest
 ```
@@ -44,6 +46,32 @@ re-solve the PDE.
 Limitations: constant `r`, `q`, `vol`; continuous monitoring; the barrier is
 node-based, not a boundary-immersion scheme; up-barrier domains are `[0,
 barrier]`, so a barrier very far above spot needs proportionally more nodes.
+
+## Formulas and conventions
+
+Under Black–Scholes with constant rate `r`, dividend yield `q` and volatility
+`vol`, the option value `V(S, t)` satisfies
+
+```
+∂V/∂t + ½·vol²·S²·∂²V/∂S² + (r − q)·S·∂V/∂S − r·V = 0
+```
+
+with terminal payoff `max(S − K, 0)` for a call and `max(K − S, 0)` for a put.
+At the barrier `B`, a knock-out pays the rebate and a knock-in receives the
+vanilla Black–Scholes value (so knock-out + knock-in = vanilla). A rebate
+paid at expiry is the barrier-hitting survival probability times the rebate.
+The far end of a down-barrier domain uses the discounted-forward call value
+for a call and zero for a put.
+
+Greeks are returned in a `Greeks` named tuple:
+
+| Greek | Definition | Convention |
+|---|---|---|
+| `delta` | ∂V/∂S | per 1 unit of spot, from the solution spline |
+| `gamma` | ∂²V/∂S² | per 1 unit of spot², from the solution spline |
+| `theta` | ∂V/∂t | value change per year (from the PDE identity) |
+| `vega` | ∂V/∂vol | change per 1 volatility point (central bump ±0.01) |
+| `rho` | ∂V/∂r | change per 1% rate (central bump ±0.005) |
 
 # Prototype demo
 

@@ -2,10 +2,10 @@
 
 **Final goal:** a Python package named `spllib` covering **binary, barrier and Asian options**, published on PyPI.
 
-**Status (2026-12-15):** M1 done — the package skeleton and the single-barrier
+**Status (2026-12-16):** M1 released as `spllib 0.0.1` — the package skeleton and the single-barrier
 finite-difference product exist under `src/spllib`, with a pytest suite;
 `pip install -e .` works. Digital and Asian products (M2, M3), docs/CI (M4)
-and publishing (M5) remain. The repo has its first commit on `main` and no remote.
+remain for later releases. Repo: https://github.com/creativeinertia123/spllib (main).
 
 This roadmap starts from `down_and_out_call.py` and turns it into a tested, installable package. It is ordered so each milestone leaves the repo in a working state.
 
@@ -291,3 +291,21 @@ Definition of done for v0.1: all of the above green, the three `examples/` scrip
 | Python floor | 3.9 |
 
 Resolve these before M1 starts; each affects public API or test baselines.
+
+---
+
+## 9. Release plan (updated 2026-12-16)
+
+M5 principles now apply to every release: before each upload, run the M4
+hardening/docs checklist (tests, convergence, README, examples, lint, CI,
+build, clean-venv install), dry-run on TestPyPI, then upload to PyPI and tag.
+
+| Version | Content |
+|---|---|
+| `0.0.1` | M1 — single-barrier options |
+| `0.0.2` | Double-barrier options |
+| `0.0.3` | M2 — digital options |
+| `0.0.4` | M3 — Asian options |
+
+Versions use three-digit patch (`0.0.x`) rather than `0.01` because PEP 440
+normalises `0.01` to `0.1`.

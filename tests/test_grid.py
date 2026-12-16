@@ -65,7 +65,6 @@ def test_operator_implicit_matrix_is_solved_by_banded_solver():
     rhs = np.linspace(1.0, 2.0, len(spots))
     x = thomas.solve(lower, diag, upper, rhs)
     # verify by dense assembly
-    n = len(spots)
     dense = np.diag(diag)
     dense += np.diag(upper[:-1], 1)
     dense += np.diag(lower[1:], -1)

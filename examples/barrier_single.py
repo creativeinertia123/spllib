@@ -22,7 +22,8 @@ def main() -> None:
             )
             price = option.price(market)
             reference = barrier_price(kind, option_type, spot, strike, barrier, expiry, market)
-            print(f"{kind:13s} {option_type:4s} {barrier:8.1f} {price:12.6f} {reference:12.6f} {price - reference:+11.2e}")
+            print(f"{kind:13s} {option_type:4s} {barrier:8.1f} {price:12.6f} "
+                  f"{reference:12.6f} {price - reference:+11.2e}")
 
     option = BarrierOption(
         spot=spot, strike=strike, barrier=80.0, expiry=expiry,

@@ -35,6 +35,5 @@ def implicit_matrix(
 
 def upwind_is_safe(lower: np.ndarray, diag: np.ndarray, upper: np.ndarray) -> bool:
     """True when the tridiagonal matrix is a diagonally dominant M-matrix."""
-    n = len(diag)
     row_sum = np.abs(lower) + np.abs(upper)
     return bool(np.all(diag > 0.0) and np.all(diag >= row_sum - 1e-14 * np.abs(diag)))

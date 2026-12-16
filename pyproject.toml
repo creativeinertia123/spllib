@@ -30,7 +30,10 @@ dependencies = ["numpy>=1.20", "scipy>=1.7"]
 dev = ["pytest>=7", "build", "twine", "ruff"]
 
 [project.urls]
-Homepage = "https://github.com/spllib/spllib"
+Homepage = "https://github.com/creativeinertia123/spllib"
+Repository = "https://github.com/creativeinertia123/spllib"
+Issues = "https://github.com/creativeinertia123/spllib/issues"
+Changelog = "https://github.com/creativeinertia123/spllib/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = { attr = "spllib._version.__version__" }
@@ -43,3 +46,10 @@ spllib = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

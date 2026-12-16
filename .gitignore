@@ -6,5 +6,6 @@ build/
 dist/
 .vscode/
 .venv/
+.venv-test/
 CLAUDE.md
 session_start.md

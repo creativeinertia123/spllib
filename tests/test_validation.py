@@ -121,7 +121,7 @@ def test_bs_validation():
 
 
 def test_reference_validation():
-    from spllib.analytics.barrier import barrier_price, no_hit_probability, knock_out_price
+    from spllib.analytics.barrier import barrier_price, knock_out_price, no_hit_probability
 
     with pytest.raises(ValueError):
         no_hit_probability("sideways", 100.0, 80.0, 1.0, MARKET)
