@@ -2,10 +2,12 @@
 
 **Final goal:** a Python package named `spllib` covering **binary, barrier and Asian options**, published on PyPI.
 
-**Status (2026-12-16):** M1 released as `spllib 0.0.1` — the package skeleton and the single-barrier
-finite-difference product exist under `src/spllib`, with a pytest suite;
-`pip install -e .` works. Digital and Asian products (M2, M3), docs/CI (M4)
-remain for later releases. Repo: https://github.com/creativeinertia123/spllib (main).
+**Status (2026-12-19):** M1 published to PyPI as `spllib 0.0.1`
+(https://pypi.org/project/spllib/0.0.1/) — the package skeleton and the
+single-barrier finite-difference product exist under `src/spllib`, with a
+pytest suite, CI and docs. `pip install spllib` verified in a clean venv.
+Double barriers (0.0.2), digital (M2, 0.0.3) and Asian (M3, 0.0.4) products
+remain for later releases. Repo: https://github.com/creativeinertia123/spllib (main, tag `v0.0.1`).
 
 This roadmap starts from `down_and_out_call.py` and turns it into a tested, installable package. It is ordered so each milestone leaves the repo in a working state.
 
@@ -302,7 +304,7 @@ build, clean-venv install), dry-run on TestPyPI, then upload to PyPI and tag.
 
 | Version | Content |
 |---|---|
-| `0.0.1` | M1 — single-barrier options |
+| `0.0.1` | M1 — single-barrier options (**released 2026-12-19**) |
 | `0.0.2` | Double-barrier options |
 | `0.0.3` | M2 — digital options |
 | `0.0.4` | M3 — Asian options |
