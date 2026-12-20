@@ -10,9 +10,16 @@ is marched backward in time (``tau`` = time remaining) as
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
 
-from ..market import Market
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from spllib.market import Market
+else:
+    from ..market import Market
 
 
 def coefficients(spots: np.ndarray, dS: float, market: Market) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -37,3 +44,16 @@ def upwind_is_safe(lower: np.ndarray, diag: np.ndarray, upper: np.ndarray) -> bo
     """True when the tridiagonal matrix is a diagonally dominant M-matrix."""
     row_sum = np.abs(lower) + np.abs(upper)
     return bool(np.all(diag > 0.0) and np.all(diag >= row_sum - 1e-14 * np.abs(diag)))
+
+
+if __name__ == "__main__":
+    market = Market(rate=0.05, div_yield=0.02, vol=0.3)
+    spots = np.linspace(10.0, 20.0, 11)
+    dS = float(spots[1] - spots[0])
+    step = 0.01
+    lower, diag, upper = implicit_matrix(spots, dS, market, step)
+    print(f"spots={spots[0]:.1f}..{spots[-1]:.1f} ({len(spots)} nodes), dS={dS:.3f}, step={step}")
+    print(f"lower={np.array2string(lower[1:4], precision=4)}")
+    print(f"diag={np.array2string(diag[1:4], precision=4)}")
+    print(f"upper={np.array2string(upper[:3], precision=4)}")
+    print(f"upwind_is_safe={upwind_is_safe(lower, diag, upper)}")

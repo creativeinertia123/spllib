@@ -73,4 +73,5 @@ def solve(lower: np.ndarray, diag: np.ndarray, upper: np.ndarray, rhs: np.ndarra
     banded[0, 1:] = upper[:-1]
     banded[1, :] = diag
     banded[2, :-1] = lower[1:]
+    # converts the package's three-diagonal convention into the storage layout scipy.linalg.solve_banded expects
     return _solve_banded((1, 1), banded, rhs)
