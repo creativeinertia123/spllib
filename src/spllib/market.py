@@ -39,6 +39,9 @@ class Market:
 
     def with_vol(self, vol: float) -> "Market":
         return Market(rate=self.rate, vol=vol, div_yield=self.div_yield)
+    # Config vol, r and q the same
 
     def with_rate(self, rate: float) -> "Market":
         return Market(rate=rate, vol=self.vol, div_yield=self.div_yield)
+    # Config interest rate, vol and q the same
+    # We don't consider q as in P (real) world this is tied up to company decisions

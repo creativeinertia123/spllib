@@ -9,3 +9,5 @@ dist/
 .venv-test/
 CLAUDE.md
 session_start.md
+reviewlog.md
+spllibv/

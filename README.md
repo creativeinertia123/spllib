@@ -83,7 +83,7 @@ a down-and-out call. Run `python down_and_out_call.py`; the package's
 `src/spllib` layout generalises the same steps to all eight single-barrier
 kinds.
 
-# First Principles
+## First Principles
 
 1. SDE: the model of how the stock moves.
 2. Itô: turns dV (option value) into `theta·dt + delta·dS + ½·gamma·(dS)²`. We model dV as the option value, as a function of (S, t)  
