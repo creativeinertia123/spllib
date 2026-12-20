@@ -24,7 +24,7 @@ import numpy as np
 from scipy.interpolate import CubicSpline
 
 from ..market import Market
-from ..pde import boundary, grid, operator, thomas
+from ..pde import boundary, grid, pde_operator, thomas
 
 
 @dataclass(frozen=True)
@@ -131,7 +131,7 @@ def solve(problem: boundary.Problem, market: Market, settings: FDSettings) -> Lo
         raise ValueError("terminal condition must return one value per grid node")
 
     interior = nodes[1:-1]
-    c_lower, c_diag, c_upper = operator.coefficients(interior, dS, market)
+    c_lower, c_diag, c_upper = pde_operator.coefficients(interior, dS, market)
     systems: dict[tuple[float, float], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
 
     for step, tau, startup in time_steps(problem.expiry, settings.n_times, settings.rannacher_steps):

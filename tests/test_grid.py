@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from spllib import Market
-from spllib.pde import boundary, grid, operator
+from spllib.pde import boundary, grid, pde_operator
 
 
 def test_uniform_grid_validation():
@@ -48,11 +48,11 @@ def test_upwind_flag_reports_diagonal_dominance():
     market = Market(rate=0.05, div_yield=0.02, vol=0.3)
     spots = np.linspace(10.0, 20.0, 11)
     dS = spots[1] - spots[0]
-    lower, diag, upper = operator.implicit_matrix(spots, dS, market, 0.01)
-    assert operator.upwind_is_safe(lower, diag, upper)
+    lower, diag, upper = pde_operator.implicit_matrix(spots, dS, market, 0.01)
+    assert pde_operator.upwind_is_safe(lower, diag, upper)
     # huge carry breaks diagonal dominance
-    lower, diag, upper = operator.implicit_matrix(spots, dS, Market(rate=50.0, vol=0.01), 0.01)
-    assert not operator.upwind_is_safe(lower, diag, upper)
+    lower, diag, upper = pde_operator.implicit_matrix(spots, dS, Market(rate=50.0, vol=0.01), 0.01)
+    assert not pde_operator.upwind_is_safe(lower, diag, upper)
 
 
 def test_operator_implicit_matrix_is_solved_by_banded_solver():
@@ -61,7 +61,7 @@ def test_operator_implicit_matrix_is_solved_by_banded_solver():
     market = Market(rate=0.05, div_yield=0.02, vol=0.3)
     spots = np.linspace(10.0, 20.0, 11)
     dS = spots[1] - spots[0]
-    lower, diag, upper = operator.implicit_matrix(spots, dS, market, 0.01)
+    lower, diag, upper = pde_operator.implicit_matrix(spots, dS, market, 0.01)
     rhs = np.linspace(1.0, 2.0, len(spots))
     x = thomas.solve(lower, diag, upper, rhs)
     # verify by dense assembly

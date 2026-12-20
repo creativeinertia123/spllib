@@ -120,7 +120,7 @@ src/spllib/
   pde/
     grid.py              # spot grid, Smax rule, barrier alignment
     thomas.py            # tridiagonal solver
-    operator.py          # spot coefficients, implicit matrix assembly
+    pde_operator.py      # spot coefficients, implicit matrix assembly
     boundary.py          # upper/lower boundary conditions per product
   engines/
     fd.py                # 1-D backward FD engine (barrier, digital)
@@ -225,7 +225,7 @@ Definition of done for v0.1: all of the above green, the three `examples/` scrip
 - **Done when:** barrier tests in §5 pass, `pip install -e .` works, and the down-and-out example matches the analytic reference within 1e-4.
 
 **Status (2026-12-15): done.** Implemented under `src/spllib` (`market`,
-`greeks`, `products/barrier`, `pde/{grid,operator,thomas,boundary}`,
+`greeks`, `products/barrier`, `pde/{grid,pde_operator,thomas,boundary}`,
 `engines/fd`, `analytics/{bs,barrier}`), tests in `tests/` (148 tests) and
 `examples/barrier_single.py`. Choices made during M1:
 
